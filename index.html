@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Feedback Sorter</title>
+    <!-- Matches your exact stylesheet filename in the Explorer sidebar -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- defer ensures HTML elements exist in the DOM before app.js runs -->
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+        <header class="app-header">
+            <h1>Smart Feedback Sorter</h1>
+            <p>Submit customer feedback for instant AI classification and routing.</p>
+        </header>
+
+        <!-- 1. Feedback Input Form -->
+        <form id="feedback-form" class="card">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g., Ali Raza" required />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="e.g., ali@example.com" required />
+            </div>
+
+            <div class="form-group">
+                <label for="message">Feedback Message</label>
+                <textarea id="message" name="message" rows="4"
+                    placeholder="Describe your experience, bug, or feature request..." required></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn">Submit Feedback</button>
+        </form>
+
+        <!-- 2. Loading State (Shown while waiting for n8n + Groq) -->
+        <section id="loading-state" class="status-box loading-box" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <p>Analyzing feedback with Groq AI...</p>
+        </section>
+
+        <!-- 3. Friendly Error State (Shown on network failure or HTTP 500) -->
+        <section id="error-state" class="status-box error-box" role="alert" hidden>
+            <strong>Submission Failed</strong>
+            <p id="error-message">Unable to reach the server. Please try again.</p>
+        </section>
+
+        <!-- 4. Classification Result Card (Populated from n8n JSON response) -->
+        <section id="result-card" class="card result-card" aria-live="polite" hidden>
+            <h2>Classification Result</h2>
+
+            <div class="badges-row">
+                <div class="metric">
+                    <span class="metric-label">Sentiment</span>
+                    <span id="res-sentiment" class="badge">—</span>
+                </div>
+
+                <div class="metric">
+                    <span class="metric-label">Category</span>
+                    <span id="res-category" class="badge">—</span>
+                </div>
+
+                <div class="metric">
+                    <span class="metric-label">Urgency</span>
+                    <span id="res-urgency" class="badge">—</span>
+                </div>
+            </div>
+
+            <div class="summary-block">
+                <span class="metric-label">One-Line Summary</span>
+                <p id="res-summary">—</p>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
